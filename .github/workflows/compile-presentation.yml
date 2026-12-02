@@ -112,20 +112,19 @@ jobs:
     - name: Download HTML Artifacts
       uses: actions/download-artifact@v8
       with:
-            path: .
-            pattern: artifact-html
+            name: artifact-html
+            path: website
     - name: Download Pres PDF
       uses: actions/download-artifact@v8
       with:
-            path: .
-            pattern: artifact-presentation-pdf
-   # Adjust this to reflect what you are posting
+            name: artifact-presentation-pdf
+            path: pdf
+    # Adjust this to reflect what you are posting
     - name: Move stuff
       run: |
           set -ev
-          ls -lR
-          mv artifact-html website
-          mv artifact-presentation-pdf/index.pdf website/presentation.pdf
+          mv pdf/index.pdf website/presentation.pdf
+          ls -l website
     # Prepare the GitHub Pages action
     - name: prepare GitHub Pages action
       uses: actions/upload-pages-artifact@v5    
@@ -141,9 +140,9 @@ jobs:
       id-token: write   # to verify the deployment originates from an appropriate source
 
     # Deploy to the github-pages environment
-    # environment:
-    #   name: github-pages
-    #   url: ${{ steps.deployment.outputs.page_url }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     # Specify runner + deployment step
     runs-on: ubuntu-latest
