@@ -1,0 +1,19 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: >-
+  TITLE TBD
+message: >-
+  Presented at Sciences Po, 2026
+type: presentation
+authors:
+  - given-names: Lars
+    family-names: Vilhuber
+    affiliation: Cornell University
+    orcid: 'https://orcid.org/0000-0001-5733-8932'
+repository-code: >-
+  https://github.com/larsvilhuber/presentation-sciencepo-2026/
+abstract: >-
+  TBD
+license: CC-BY-NC-4.0

@@ -1,0 +1,78 @@
+---
+title: "TITLE TBD"
+author: 
+  - "Lars Vilhuber"
+date: "2026"
+format: 
+  revealjs:
+    scrollable: true
+    margin: 0
+    code-overflow: wrap
+    reference-location: document
+    widescreen: false
+    center: true
+    transition: slide
+    theme: [night, style.css]
+    self_contained: false
+    logo: logo.png
+    footer: "Sciences Po 2026"
+    reveal_options:
+        slideNumber: true
+        previewLinks: false
+        chalkboard:
+          theme: chalkboard
+          toggleNotesButton: true
+    reveal_plugins: ["chalkboard"]
+
+---
+
+
+```{r config,include=FALSE}
+library(here)
+library(knitr)
+
+source(here::here("presentation",'global-libraries.R'))
+# The repository name
+
+message(Sys.getenv("GITHUB_REPOSITORY"))
+
+# Process the repository name to generate the URL
+# - split the two components
+# - combine them into a URL with 'github.io' in the middle
+
+SUBDIRECTORY <- "" # Leave this empty if this file is in the main directory of the repository
+
+GITHUB_REPOSITORY <- Sys.getenv("GITHUB_REPOSITORY", "larsvilhuber/presentation-sciencepo-2026")
+GITHUB_REPOSITORY_PARTS <- strsplit(GITHUB_REPOSITORY, "/")[[1]]
+REPOSITORY_URL <- paste0("https://github.com/", GITHUB_REPOSITORY)
+
+WEBSITE_URL <- paste0("https://", GITHUB_REPOSITORY_PARTS[1], ".github.io/", GITHUB_REPOSITORY_PARTS[2], "/", SUBDIRECTORY)
+WEBSITE_SHORT <- paste0(GITHUB_REPOSITORY_PARTS[1], ".github.io/", GITHUB_REPOSITORY_PARTS[2], "/", SUBDIRECTORY)
+
+# QR code pointing to the published slides (used on title and follow-along slides)
+code <- qrcode::qr_code(WEBSITE_URL)
+qrcode::generate_svg(code, file = here::here("presentation", "qrcode.svg"))
+png(filename = here::here("presentation", "qrcode.png"))
+plot(code)
+invisible(dev.off())
+
+```
+
+```{r, child=c(here::here("presentation",'00-follow-along.md'))}
+```
+
+```{r, child=c(here::here("presentation",'00-extra-title-slide.md'))}
+```
+
+```{r, child=c(here::here("presentation",'50-restricted-data.md'))}
+```
+
+```{r, child=c(here::here("presentation",'60-archiving.md'))}
+```
+
+
+# The end! 
+
+
+```{r, child=c(here::here('99-links.md'))}
+```
