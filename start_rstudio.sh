@@ -14,11 +14,16 @@ EOF
 exit 0
 fi
 
-if [[ -z "$1" ]]
+if [[ ! -z "$1" ]]
 then
-  DOCKERXTRA="-it"
-else
-  DOCKERXTRA=""
+  tag=${1}
+fi
+shift
+
+if [[ ! -z "$1" ]]
+then
+  echo "Passing additional arguments to docker run: $@"
+  DOCKEREXTRA="$DOCKEREXTRA -it"
 fi
 
 echo "Using tag = $tag"
@@ -33,7 +38,7 @@ case $USER in
 esac
   
 # pull the docker if necessary
-set -ev
+set -v
 
 echo $space/$repo
 tag_present=$(docker images | grep $space/$repo | awk ' { print $2 } ' | grep $tag)
@@ -41,6 +46,7 @@ tag_present=$(docker images | grep $space/$repo | awk ' { print $2 } ' | grep $t
 if [[ -z "$tag_present" ]]
 then
   echo "Pulling $space/$repo:$tag"
+  echo "Image not found locally; pulling (or build it with ./build-docker.sh)"
   docker pull $space/$repo:$tag
 else  
   echo "Found $space/$repo:$tag"
@@ -51,8 +57,11 @@ fi
 if [[ -d $WORKSPACE/.cache ]]
 then
   echo "Found cache"
-  DOCKERXTRA="$DOCKERXTRA -v $WORKSPACE/.cache:/home/rstudio/.cache"
+  # Ensure cache directory is writable
+  chmod a+rwX $WORKSPACE/.cache
+  DOCKEREXTRA="$DOCKEREXTRA -v $WORKSPACE/.cache:/home/rstudio/.cache"
 fi
 
-
-docker run  $DOCKERXTRA --user rstudio -v "$WORKSPACE":/home/rstudio/project -w /home/rstudio/project --entrypoint /bin/bash --rm  $space/$repo:$tag $@
+docker run $DOCKEREXTRA -e DISABLE_AUTH=true \
+  --name "$container" \
+  -e RENV_PATHS_CACHE=/home/rstudio/.cache -v "$WORKSPACE":/home/rstudio/project -w /home/rstudio/project --rm -p 8787:8787  -p 3456:3456 $space/$repo:$tag $@

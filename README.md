@@ -2,16 +2,16 @@
 
 Quarto/reveal.js presentation. Source is in `presentation/index.qmd`, which pulls in the slide modules `presentation/NN-*.md`.
 
-## Render
+## Building locally
+
+Rendering happens in a project-specific Docker image (R 4.6.2, Quarto 1.11.9, packages from `renv.lock`), configured in `.myconfig.sh`:
 
 ```
-bash run.sh            # or: bash presentation/render_presentation.sh
+./build-docker.sh 2026-12-01   # once, or after renv.lock changes (bump the tag in .myconfig.sh)
+./run_quarto.sh                # render to _html/ (reuses the RStudio container if running)
+./start_rstudio.sh             # RStudio on http://localhost:8787
 ```
 
-Output goes to `_html/`. On push to `main`, the GitHub Actions workflow renders the slides, creates a PDF with decktape, and deploys both to GitHub Pages.
+To add an R package: add it to `presentation/dependencies.R`, install it in RStudio (`renv::install()`), `renv::snapshot()`, then rebuild the image with a new tag.
 
-## Interactive environment
-
-```
-bash run-interactive.sh   # RStudio in rocker/verse on http://localhost:8787
-```
+On push to `main`, the GitHub Actions workflow renders the slides with the same R and Quarto versions, creates a PDF with decktape, and deploys both to GitHub Pages.

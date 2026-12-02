@@ -10,10 +10,11 @@ EOF
 exit 0
 fi
 
+dftag="-quarto"
 PWD=$(pwd)
 . ${PWD}/.myconfig.sh
-tag=${1}
-BUILD=no
+tag=${1:-$tag}
+BUILD=yes
 
 ## maybe it's local only
 docker image inspect $space/$repo:$tag > /dev/null
@@ -32,7 +33,7 @@ case $? in
 esac
 
 if [[ "$BUILD" == "yes" ]]; then
-docker build . -t $space/$repo:$tag
+docker build . -f Dockerfile$dftag -t $space/$repo:$tag
 fi
 
 echo "Push? type the following:"

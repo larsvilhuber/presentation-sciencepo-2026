@@ -1,0 +1,19 @@
+ARG ROCKERVER=verse:4.6.2
+FROM rocker/$ROCKERVER
+
+ARG QUARTOVER=1.11.9
+RUN curl -LO https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTOVER}/quarto-${QUARTOVER}-linux-amd64.deb \
+  && DEBIAN_FRONTEND=noninteractive apt install -y ./quarto-${QUARTOVER}-linux-amd64.deb \
+  && rm quarto-${QUARTOVER}-linux-amd64.deb
+
+# renv: keep the project library and cache inside the image, outside the
+# mounted project directory, so that at run time the project's own
+# renv/activate.R + renv::restore() find every package already installed.
+ENV RENV_PATHS_LIBRARY=/home/rstudio/.renv/library \
+    RENV_PATHS_CACHE=/home/rstudio/.renv/cache
+
+WORKDIR /home/rstudio/project
+COPY .Rprofile renv.lock ./
+COPY renv/activate.R renv/settings.json renv/
+RUN Rscript -e "renv::restore(prompt = FALSE)" \
+  && chown -R rstudio:rstudio /home/rstudio/.renv

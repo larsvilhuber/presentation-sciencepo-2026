@@ -9,7 +9,6 @@ _html
 quarto
 *_files
 index.html
-.Rprofile
 /data
 .Renviron
 .cache
