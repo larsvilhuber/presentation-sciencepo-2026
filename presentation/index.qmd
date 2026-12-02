@@ -1,44 +1,18 @@
 ---
 title: "Quelques reflections sur le partage des données SHS"
-author: 
-  - "Lars Vilhuber"
-date: "2 December 2026"
-format: 
-  revealjs:
-    scrollable: true
-    margin: 0
-    code-overflow: wrap
-    reference-location: document
-    widescreen: false
-    center: true
-    transition: slide
-    theme: [night, style.css]
-    self_contained: false
-    logo: logo.png
-    footer: "Sciences Po 2026"
-    reveal_options:
-        slideNumber: true
-        previewLinks: false
-        chalkboard:
-          theme: chalkboard
-          toggleNotesButton: true
-    reveal_plugins: ["chalkboard"]
-
+author:
+  name: "Lars Vilhuber"
+  homepage: "https://lars.vilhuber.com"
+date: "2026-12-02"
+bibliography: references.bib
+# Format, theme and pane styles: see _metadata.yml in this directory.
 ---
 
-
-```{r config,include=FALSE}
+```{r setup, include=FALSE}
 library(here)
 library(knitr)
 
-source(here::here("presentation",'global-libraries.R'))
-# The repository name
-
-message(Sys.getenv("GITHUB_REPOSITORY"))
-
-# Process the repository name to generate the URL
-# - split the two components
-# - combine them into a URL with 'github.io' in the middle
+source(here::here("presentation", "global-libraries.R"))
 
 SUBDIRECTORY <- "" # Leave this empty if this file is in the main directory of the repository
 
@@ -48,40 +22,28 @@ REPOSITORY_URL <- paste0("https://github.com/", GITHUB_REPOSITORY)
 
 WEBSITE_URL <- paste0("https://", GITHUB_REPOSITORY_PARTS[1], ".github.io/", GITHUB_REPOSITORY_PARTS[2], "/", SUBDIRECTORY)
 WEBSITE_SHORT <- paste0(GITHUB_REPOSITORY_PARTS[1], ".github.io/", GITHUB_REPOSITORY_PARTS[2], "/", SUBDIRECTORY)
-
-# QR code pointing to the published slides (used on title and follow-along slides)
-code <- qrcode::qr_code(WEBSITE_URL)
-qrcode::generate_svg(code, file = here::here("presentation", "qrcode.svg"))
-png(filename = here::here("presentation", "qrcode.png"))
-plot(code)
-invisible(dev.off())
-
 ```
 
-```{r, child=c(here::here("presentation",'00-extra-title-slide.md'))}
-```
+{{< include 00-whoami.md >}}
 
-```{r, child=c(here::here("presentation",'00-whoami.md'))}
-```
+{{< include 20-restricted-evidence.md >}}
 
-```{r, child=c(here::here("presentation",'20-restricted-evidence.md'))}
-```
+{{< include 30-archiving.md >}}
 
-```{r, child=c(here::here("presentation",'50-restricted-data.md'))}
-```
+{{< include 50-restricted-data.md >}}
 
-```{r, child=c(here::here("presentation",'60-archiving.md'))}
-```
+{{< include 60-researcher-passport.md >}}
 
-```{r, child=c(here::here("presentation",'70-statcan-access.md'))}
-```
+<!-- Not included in this version (remove the extra braces to include):
+{{{< include 70-statcan-access.md >}}}
+{{{< include 75-uk-accredited.md >}}}
+-->
 
-```{r, child=c(here::here("presentation",'75-uk-accredited.md'))}
-```
+# The end!
 
+{{< include 99-links.md >}}
 
-# The end! 
+# References {.smaller}
 
-
-```{r, child=c(here::here('99-links.md'))}
-```
+::: {#refs}
+:::

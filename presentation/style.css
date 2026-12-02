@@ -57,3 +57,76 @@
 .white-col {
   background-color: white;
 }
+
+/* Panes ---------------------------------------------------------------
+   Layout only. Each topic tag (same-as, remedy, remedy-strong, new, ...) is
+   mapped centrally in _quarto.yml (include-in-header), which sets:
+     --pane-color     accent colour
+     --pane-label     label shown at the top of the pane
+     --pane-strength  0 = normal, 1 = strong (fill, outline, bar, glow)
+     --pane-label-size  optional, default 0.7em (e.g. larger for a symbol)
+
+   Two panes (equal height):     :::: {.panes}
+                                 ::: {.pane .same-as}  ... :::
+                                 ::: {.pane .remedy}   ... :::
+                                 ::::
+   One pane (2/3 width, centred): ::: {.pane .action} ... :::
+   No label on a pane:            ::: {.pane .same-as .no-label} ... :::
+   Wider pane (~55/45):           ::: {.pane .current .wide} ... :::
+*/
+.reveal .panes {
+  display: flex;
+  align-items: stretch;
+  gap: 4%;
+}
+
+.reveal .pane {
+  --pane-color: #999999;
+  --s: var(--pane-strength, 0);
+  width: 66%;
+  margin: 0.5em auto;
+  padding: 0.6em 0.8em;
+  border-radius: 0.4em;
+  border: calc(2px * var(--s)) solid var(--pane-color);
+  border-left-width: calc(6px + 6px * var(--s));
+  background-color: color-mix(in srgb, var(--pane-color) calc(18% + 24% * var(--s)), transparent);
+  box-shadow: 0 0 0.6em color-mix(in srgb, var(--pane-color) calc(45% * var(--s)), transparent);
+  text-align: left;
+}
+
+.reveal .panes > .pane {
+  flex: 1 1 0;
+  width: auto;
+  margin: 0;
+}
+
+.reveal .pane::before {
+  content: var(--pane-label, none);
+  display: block;
+  font-size: var(--pane-label-size, 0.7em);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: calc(0.85 + 0.15 * var(--s));
+  margin-bottom: 0.3em;
+}
+
+/* Hide the label on any pane: {.pane .same-as .no-label} */
+.reveal .pane.no-label::before {
+  content: none;
+}
+
+/* Wider pane inside .panes (about 55/45 with two panes): {.pane .current .wide} */
+.reveal .panes > .pane.wide {
+  flex-grow: 1.25;
+}
+
+/* Reference list: no highlight on italic titles, smaller text */
+.reveal #refs em {
+  color: inherit;
+  background-color: transparent;
+  font-weight: normal;
+}
+.reveal #refs {
+  font-size: 0.8em;
+}

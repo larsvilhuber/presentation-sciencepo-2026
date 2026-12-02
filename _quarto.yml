@@ -1,8 +1,2 @@
-format: 
-  html:
-    scrollable: true
-    margin: 0
-    code-overflow: wrap
-    reference-location: document
-    widescreen: true
-    center: true
+project:
+  type: default

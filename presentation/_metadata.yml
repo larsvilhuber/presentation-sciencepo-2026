@@ -1,0 +1,50 @@
+# Directory-level metadata for the slides in presentation/ (merged into index.qmd).
+# Pane styles adapted from nasem-ai-public-data/presentation/_quarto.yml.
+filters:
+  - level1-slide.lua
+
+format:
+  revealjs:
+    scrollable: true
+    margin: 0
+    code-overflow: wrap
+    reference-location: document
+    widescreen: false
+    center: true
+    transition: fade          # level-2 slides; level-1 get "slide" via level1-slide.lua
+    theme: [night, style.css]
+    embed-resources: false
+    logo: logo.png
+    footer: "Sciences Po 2026"
+    slide-number: true
+    preview-links: false
+    chalkboard:
+      theme: chalkboard
+
+    # Pane topic tags -> colour + label (layout lives in style.css).
+    # Colours: Okabe-Ito palette, distinguishable under common colour-vision
+    # deficiencies. Green is reserved for solutions ("remedy").
+    # Do not use Quarto's reserved div classes as tags (e.g. .solution, .proof,
+    # .remark, .callout-*): Quarto rewrites those blocks.
+    include-in-header:
+      text: |
+        <style>
+        :root {
+          --okabe-orange:  #E69F00;
+          --okabe-skyblue: #56B4E9;
+          --okabe-green:   #009E73;
+          --okabe-yellow:  #F0E442;
+          --okabe-blue:    #0072B2;
+          --okabe-vermil:  #D55E00;
+          --okabe-purple:  #CC79A7;
+        }
+        .reveal .pane.current    { --pane-color: var(--okabe-orange);  --pane-label: "Current"; }
+        .reveal .pane.example    { --pane-color: var(--okabe-orange);  --pane-label: "Example"; }
+        .reveal .pane.remedy     { --pane-color: var(--okabe-green);   --pane-label: "Solution"; }
+        .reveal .pane.remedy-strong { --pane-color: var(--okabe-green); --pane-label: "Better solution"; --pane-strength: 1; }
+        .reveal .pane.new        { --pane-color: var(--okabe-purple);  --pane-label: "What is new"; }
+        .reveal .pane.stakes     { --pane-color: var(--okabe-yellow);  --pane-label: "Why it matters"; }
+        .reveal .pane.action     { --pane-color: var(--okabe-skyblue); --pane-label: "Emerging solution"; }
+        .reveal .pane.evidence   { --pane-color: var(--okabe-blue);    --pane-label: "Evidence"; }
+        .reveal .pane.risk       { --pane-color: var(--okabe-vermil);  --pane-label: "\26A0\FE0F"; --pane-label-size: 1.4em; --pane-strength: 1; }
+        </style>

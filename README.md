@@ -1,6 +1,6 @@
 # Presentation at Sciences Po (2026)
 
-Quarto/reveal.js presentation. Source is in `presentation/index.qmd`, which pulls in the slide modules `presentation/NN-*.md`.
+Quarto/reveal.js presentation. Source is in `presentation/index.qmd`, which includes the slide modules `presentation/NN-*.md` with `{{< include >}}`. Format, theme and the "pane" styles (`::: {.pane .remedy}` etc.) are set in `presentation/_metadata.yml`; layout in `presentation/style.css`. References are in `presentation/references.bib`.
 
 ## Building locally
 
