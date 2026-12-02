@@ -70,6 +70,12 @@ invisible(dev.off())
 ```{r, child=c(here::here("presentation",'60-archiving.md'))}
 ```
 
+```{r, child=c(here::here("presentation",'70-statcan-access.md'))}
+```
+
+```{r, child=c(here::here("presentation",'75-uk-accredited.md'))}
+```
+
 
 # The end! 
 
