@@ -1,7 +1,7 @@
-# TITLE TBD
+# Quelques reflections sur le partage des données SHS
 
 :::{.title-slide}
-*Subtitle TBD*
+*Archivage, partage, confidentialité*
 :::
 
 :::: {.columns}

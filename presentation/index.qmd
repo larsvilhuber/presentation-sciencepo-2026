@@ -1,8 +1,8 @@
 ---
-title: "TITLE TBD"
+title: "Quelques reflections sur le partage des données SHS"
 author: 
   - "Lars Vilhuber"
-date: "2026"
+date: "2 December 2026"
 format: 
   revealjs:
     scrollable: true
@@ -58,10 +58,13 @@ invisible(dev.off())
 
 ```
 
-```{r, child=c(here::here("presentation",'00-follow-along.md'))}
+```{r, child=c(here::here("presentation",'00-extra-title-slide.md'))}
 ```
 
-```{r, child=c(here::here("presentation",'00-extra-title-slide.md'))}
+```{r, child=c(here::here("presentation",'00-whoami.md'))}
+```
+
+```{r, child=c(here::here("presentation",'20-restricted-evidence.md'))}
 ```
 
 ```{r, child=c(here::here("presentation",'50-restricted-data.md'))}

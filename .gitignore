@@ -10,7 +10,7 @@ quarto
 *_files
 index.html
 .Rprofile
-data
+/data
 .Renviron
 .cache
 .config
