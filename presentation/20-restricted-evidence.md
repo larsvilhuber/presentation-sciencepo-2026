@@ -63,7 +63,7 @@ ggplot(acc, aes(x = category, y = papers, fill = restricted)) +
 
 <small>Papers assessed by the AEA Data Editor in 2025. A single paper can use several kinds of data; "Any restriction" counts each paper once.</small>
 
-## ... and the Data Editor could access about half of them
+## But: the Data Editor could access about half of them
 
 ```{r access-provision, echo=FALSE, fig.width=9, fig.height=5, dpi=200, fig.alt="Stacked bar chart of papers by access category and whether the Data Editor obtained access"}
 r <- acc[acc$category != "No restriction", ]

@@ -32,6 +32,13 @@ In order to access data, it must exist... somewhere
 
 Publication typically involves making information about the data, as well as the data themselves, available to others.
 
+
+:::
+
+## What is publication {.smaller}
+
+::: {.pane .current}
+
 - Publication can initially mean that only **metadata** (information about the data) is published
 - In some cases, it may be that **only** metadata is ever published
 - But the metadata will point to how to access the data, how long the data will be preserved, and other salient facts
@@ -94,6 +101,21 @@ Journals and institutions have assessed a number of trusted repositories:
 ![](images/google-404.png){fig-alt="404" width="60%"}
 
 ![](images/Page_not_found_GitHub_Pages.png){fig-alt="404-gh" width="60%"}
+
+:::
+::::
+
+## Preservation take-aways {.smaller}
+
+:::: {.panes}
+::: {.pane .remedy}
+
+There are ways to preserve data.
+
+:::
+::: {.pane .risk .no-label}
+
+But not enough researchers use them.
 
 :::
 ::::

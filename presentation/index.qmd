@@ -39,7 +39,7 @@ WEBSITE_SHORT <- paste0(GITHUB_REPOSITORY_PARTS[1], ".github.io/", GITHUB_REPOSI
 {{{< include 75-uk-accredited.md >}}}
 -->
 
-# The end!
+# Merci!
 
 {{< include 99-links.md >}}
 
