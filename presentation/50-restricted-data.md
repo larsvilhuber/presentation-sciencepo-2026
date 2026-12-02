@@ -1,12 +1,20 @@
 # Data that cannot be redistributed
 
-## Self-deposit of restricted data: SND
+## Self-deposit with a national archive: SND
 
-<!-- TODO: flesh out. Referenced in earlier decks (e.g., workshop-uppsala-2026, presentation-2026-01)
-     only as one of the "country or region-specific repositories" in "Options for Preservation (2)".
-     Check that the link below is still current (SND moved from snd.gu.se to snd.se). -->
+<!-- Source: reproducibility-ethics talk (2026-10-20; transcript ~01:12:43; book/04-publishing-with-controls.md)
+     and AEA Data Editor blog post 2026-11-11-zenodo-restricted-deposit.md -->
 
-- [Swedish National Data Service (SND)](https://snd.gu.se/en/describe-and-deposit-data)
-- Researchers deposit (and describe) data themselves
-- Data that cannot be redistributed openly can still be preserved, with access managed by the repository
-- TODO: example / screenshot
+- Data subject to **GDPR**: somebody needs to verify that *each use* complies
+- The [Swedish National Data Service (SND)](https://snd.gu.se/en/describe-and-deposit-data) handles that
+  - authors deposit (self-deposit), the archive manages access
+- Similar national archives exist in France and Germany (with admissibility criteria)
+
+## Example: connected deposits
+
+Ahrsjö, Niknami, and Palme (2024), "Identity in Court Decision-Making," *AEJ: Policy* [doi:10.1257/pol.20220802](https://doi.org/10.1257/pol.20220802)
+
+- Main replication package on openICPSR: [doi:10.3886/E193364V1](https://doi.org/10.3886/E193364V1)
+- Restricted deposit on SND: [doi:10.58141/27j7-8606](https://doi.org/10.58141/27j7-8606)
+  - identified data collected from public sources; combined, they fall under GDPR
+  - so Zenodo or openICPSR would not be appropriate
